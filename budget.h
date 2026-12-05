@@ -2,19 +2,24 @@
 #define BUDGET_H
 
 #include <string>
+using namespace std;
 
-const int MAX_EXPENSES = 100;
+const int MAX_RECORDS = 100;       // Expense limit for one account.
+const int MAX_FILE_RECORDS = 2000; // Storage space for all accounts combined.
 
-int readInteger(const std::string& prompt);
-double readPositiveAmount(const std::string& prompt);
-std::string readDescription(const std::string& prompt);
-
-void displayAllowance(double weeklyAllowance);
-void quickExpense(std::string descriptions[], double amounts[], int& expenseCount);
-void customExpense(std::string descriptions[], double amounts[], int& expenseCount);
-void viewExpenses(const std::string descriptions[], const double amounts[], int expenseCount);
-void updateExpense(std::string descriptions[], double amounts[], int expenseCount);
-void deleteExpense(std::string descriptions[], double amounts[], int& expenseCount);
-void budgetSummary(double weeklyAllowance, const double amounts[], int expenseCount);
+int readInt(string message);
+bool confirmAction(string message);
+double readAmount(string message);
+string readText(string message);
+bool registerAccount();
+bool loginAccount(string &username);
+void setWeeklyAllowance(string username);
+void addExtraMoney(string username);
+void quickExpense(string username);
+void customExpense(string username);
+void viewExpenses(string username);
+void updateExpense(string username);
+void deleteExpense(string username);
+void budgetSummary(string username);
 
 #endif
